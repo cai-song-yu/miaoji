@@ -1,5 +1,9 @@
 # 版本记录
 
+## [0.6.2](https://github.com/cai-song-yu/miaoji/releases/tag/v0.6.2) · 2026-12-18
+
+- 去掉明细页和账单查询结果中每笔账单之间的横线，保留原有行距、日期分组和圆角卡片。
+
 ## [0.6.1](https://github.com/cai-song-yu/miaoji/releases/tag/v0.6.1) · 2026-12-18
 
 - 修复 GitHub 正式版启动时闪退的问题。停用导致 Kotlin 集合类访问异常的 R8 局部优化。
