@@ -205,8 +205,7 @@ internal fun DetailsPage(data: BookMonth, month: Int, hidden: Boolean, budget: L
                 Caption(day, Modifier.padding(start = 5.dp, top = 18.dp, bottom = 9.dp).semantics { heading() })
             }
             LedgerGroup {
-                rows.forEachIndexed { i, row ->
-                    if (i > 0) RowRule(64)
+                rows.forEach { row ->
                     EntryLine(row, hidden, timeOnly = true) { entry(row) }
                 }
             }

@@ -2,7 +2,7 @@ package com.example.miaoji.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -51,9 +51,8 @@ internal fun EntryHistory(
             }
         } else LedgerGroup {
             LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 4.dp)) {
-                itemsIndexed(rows, key = { _, row -> row.id }) { index, row ->
+                items(rows, key = { it.id }) { row ->
                     EntryLine(row, hidden, includeYear = month == null) { focus.clearFocus(); open(row) }
-                    if (index < rows.lastIndex) RowRule(62)
                 }
             }
         }
