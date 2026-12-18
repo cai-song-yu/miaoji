@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.*
 import com.example.miaoji.ledger.*
 import com.example.miaoji.ui.theme.GlassTint
 import com.example.miaoji.ui.theme.amountInk
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -143,7 +144,7 @@ internal fun QuickEntry(ledger: Ledger, edit: QuickEdit, hidden: Boolean,
     fun save() {
         if (edit.busy) return
         edit.busy = true
-        scope.launch {
+        scope.launch(Dispatchers.Main.immediate) {
             if (edit.commit(ledger, hint)) close(true) else edit.busy = false
         }
     }

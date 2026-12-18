@@ -447,7 +447,10 @@ class QuickEntryTest {
     private fun click(text: String) = ui.onNodeWithText(text).performClick()
     private fun waitClosed() {
         ui.waitForIdle()
-        ui.waitUntil(5000) { closed == 1 }
+        ui.waitUntil(5000) {
+            shadowOf(Looper.getMainLooper()).idle()
+            closed == 1
+        }
     }
 
     @Test fun metadataPanelsPreserveDraftAndReceiptWhenCorrectingTheMerchant() {

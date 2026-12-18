@@ -1,52 +1,31 @@
-<p align="center">
-  <img src="miaoji/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="88" alt="Miaoji">
-</p>
-
 # Miaoji · 喵计
 
 **English** · [简体中文](README.zh-CN.md)
 
-Miaoji is a personal finance app for Android built with Kotlin and Jetpack Compose. Record a purchase from a floating shortcut, check how much of your monthly budget is left, or import past transactions from WeChat Pay. Your records stay on your device.
+[**Download the Android APK**](https://github.com/cai-song-yu/miaoji/releases/latest/download/Miaoji.apk) · [All releases](https://github.com/cai-song-yu/miaoji/releases) · [70-second walkthrough (MP4, Mandarin)](https://github.com/cai-song-yu/miaoji/releases/download/v0.6.0/Miaoji-70s.mp4)
 
-The app interface is currently in Simplified Chinese. Miaoji requires Android 7.0 (API 24) or later.
+Miaoji is an Android expense tracker for everyday purchases. Log a coffee, see what’s left in your monthly budget and reuse the entry next time. Your records stay on your device.
 
-## What you can do
+**Android 7.0+** · The app interface is in Simplified Chinese.
 
-- **Keep separate ledgers.** Track everyday expenses and a trip in different ledgers. Search entries by category and add notes as you go.
-- **Review spending.** Compare daily, weekly, monthly and yearly totals. Filter by category to see your daily average and highest spending day.
-- **Capture payments.** Enter transactions manually or enable automatic recording for supported payment screens and notifications.
-- **Bring in past transactions.** Preview CSV or XLSX files before importing. Miaoji skips matches and likely duplicates, so check the skipped rows if you made similar payments close together.
-- **Move to another phone.** Create a password-protected `.miaoji` backup and preview the merge before restoring.
+[![Recording a ¥18 iced latte in Miaoji, then reusing the entry at a new price](docs/media/miaoji-en.gif)](https://github.com/cai-song-yu/miaoji/releases/download/v0.6.0/Miaoji-70s.mp4)
 
-## Privacy and permissions
+## Record your first expense
 
-Manual entry works without notification access, accessibility services or the floating shortcut. Automatic recording can use notification content and on-screen payment details. The floating shortcut requires permission to display over other apps.
+1. Tap **记一笔** at the bottom right. The form starts on **支出** (expense). For income, select **收入**.
+2. Enter the amount. For a ¥18 iced latte, choose a payment method, add a note and select **饮食 → 咖啡** (Food → Coffee).
+3. Tap **保存账单** to save. The entry appears in your ledger and your remaining budget updates.
 
-**Hiding amounts only changes the display.** CSV and Excel exports are unencrypted and include entries from every ledger. Use an encrypted backup for migration and keep the password safe. A lost password cannot be recovered.
+## Shortcuts for everyday purchases
 
-## Run from source
+- **Same order, different price?** Open the previous entry and tap **再记一笔**. Change the amount and save. The original stays intact.
+- **Remember categories.** With **智能记忆分类** on, a matching note or merchant can reuse the last category in the same ledger for the same transaction type.
+- **Enter a purchase from another app.** Go to **设置 → 自动记账 → 显示快捷浮窗** and grant overlay access. Double-tap the floating cat or hold it for one second to open the manual entry form.
 
-1. Install Android Studio, Android SDK Platform 37 and Build Tools 36.0.0. The development environment uses Android Studio’s bundled JBR 25.
-2. Open the [miaoji](miaoji/) directory in Android Studio and let Gradle sync.
-3. Select the `app` configuration and run it on an emulator or test device.
+## Your records
 
-To run the Android unit tests from the repository root in PowerShell, use the included Gradle wrapper.
+Keep everyday spending and travel in separate ledgers. Search by note, filter spending by category or hide amounts on screen. You can also preview WeChat Pay imports from CSV or XLSX files.
 
-```powershell
-cd .\miaoji
-.\gradlew.bat :app:testDebugUnitTest
-```
+Manual entry inside Miaoji requires no notification, accessibility or overlay access. Optional automatic recording can read payment screens and notifications. **CSV and Excel exports are unencrypted**, even when amounts are hidden. Use a password-protected `.miaoji` backup to move to another phone.
 
-The [Windows test script](运行测试.bat) also runs the Robolectric UI suite. It requires Python 3.11 or later and uses cached dependencies by default. For the first run, open PowerShell at the repository root and allow Gradle to download dependencies.
-
-```powershell
-$env:MIAOJI_ONLINE = '1'
-.\运行测试.bat
-Remove-Item Env:MIAOJI_ONLINE
-```
-
-## Further reading
-
-The following guides are in Chinese.
-
-[Import and backup](docs/账单导入和备份.md) · [Development](docs/开发指南.md) · [Tests](tests/README.md) · [Changelog](CHANGELOG.md)
+[Import and backup guide (Chinese)](docs/账单导入和备份.md) · [Changelog (Chinese)](CHANGELOG.md)
