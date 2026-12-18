@@ -1,0 +1,33 @@
+.mc{container-type:inline-size;margin:6px 0 10px;flex:none}
+.mc .mcCard{position:relative;overflow:hidden;border-radius:6.86cqw;aspect-ratio:350/186;background-size:100% 100%;background-color:#e3f0ff;--mcInk:#122d59;color:#455f86;box-shadow:0 5px 10px #1628491c;text-align:left}
+.mc .mcDate{position:absolute;top:1cqw;left:6cqw;display:flex;align-items:center;gap:4px;color:inherit;background:none;padding:0;height:13.7cqw;font-size:4cqw;font-weight:500;white-space:nowrap}
+.mc :is(.major,.minor){display:block;white-space:nowrap;letter-spacing:-.035em;font:600 min(var(--fit),5.5cqw)/1.17 "Segoe UI",Arial,sans-serif;color:var(--mcInk)}
+.mc .major{position:absolute;top:12cqw;left:6cqw;font-size:min(var(--fit),12.75cqw);line-height:15cqw}
+.mc i{font-size:.7em;font-style:normal;margin-right:.45cqw}
+.mc .major i{font-size:.56em}
+.mcFacts{position:absolute;display:flex;justify-content:space-between;bottom:4.8cqw;left:6cqw;right:6cqw;font-size:3.65cqw;line-height:5.6cqw}
+.mcFacts>div{width:46%}
+.mc .ice .mcFacts>div:before{content:"";display:inline-block;width:1.7cqw;height:1.7cqw;margin:0 1.5cqw .45cqw 0;border-radius:50%;background:#17aa86}
+.mc .ice .mcFacts>div+div:before{background:#568af2}
+.mc .hill{--mcInk:#fff;color:#d1eeea;background-color:#134945}
+.mc .hill .mcFacts>div+div{text-align:right}
+.mc .butter{--mcInk:#50331e;color:#805932;background-color:#fff1d6}
+.mc .butter :is(.major,.mcDate){left:50%;transform:translateX(-50%)}
+.mc .butter .mcDate{top:.2cqw}
+.mc .butter .major{top:9.5cqw;font-size:min(var(--fit),11.2cqw)}
+.mc .butter .mcFacts{text-align:center;bottom:4.1cqw}
+.mc .orbit{--mcInk:#fff;color:#d8dcff;background-color:#242544}
+.mc .orbit .major{top:16cqw}
+.mc .orbit .mcFacts{flex-direction:column;left:59.5cqw;top:7cqw;bottom:7cqw}
+.mc .orbit .mcFacts>div{width:100%}
+.mc .orbit .mcFacts>div:first-child .minor{color:#a0f5cf}
+.mc .rose{--mcInk:#612a40;color:#835262;background-color:#ffeef0}
+.mc .rose .mcDate{top:0}
+.mc .rose .major{top:10cqw}
+.mc .rose .mcFacts{left:3.8cqw;right:3.8cqw;bottom:3.8cqw}
+.mc .rose .mcFacts>div{padding:3cqw;width:48.5%;background:#fffcfbd9;border-radius:4.5cqw}
+
+#phone :is(.bubble,#float).fold{width:26px;height:56px;border:0;background:transparent;box-shadow:none}
+#phone .fold>*{display:none}
+#phone .fold:before{content:"";position:absolute;left:1px;top:9px;width:6px;height:38px;background:#15151b;border-radius:4px;box-shadow:0 0 0 1px #fff9}
+#phone .fold.edgeRight:before{left:auto;right:1px}
