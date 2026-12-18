@@ -1,5 +1,10 @@
 # 版本记录
 
+## [0.6.1](https://github.com/cai-song-yu/miaoji/releases/tag/v0.6.1) · 2026-12-18
+
+- 修复 GitHub 正式版启动时闪退的问题。停用导致 Kotlin 集合类访问异常的 R8 局部优化。
+- 去掉统计页圆环下方的横线和本月收入、结余之间的竖线，保留两列金额的间距。
+
 ## [0.6.0](https://github.com/cai-song-yu/miaoji/releases/tag/v0.6.0) · 2026-12-17
 
 - 12 月 18 日发布 Android 安装包及 70 秒手动记账演示。保存账单后在主线程更新界面，修复从通知补填备注时可能出现的提示异常。

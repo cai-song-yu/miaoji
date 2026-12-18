@@ -53,10 +53,9 @@ main{padding:0 20px 10px;flex:1}
 .card,.mini{position:relative;isolation:isolate;overflow:hidden;color:white;border-radius:24px}
 .num{letter-spacing:-.025em;white-space:nowrap;display:block;line-height:1.2}
 .num i{font-size:.62em;font-style:normal}
-.facts{border-top:1px solid var(--line);display:flex;align-items:center;padding-top:17px}
+.facts{display:flex;align-items:center;padding-top:17px}
 .facts>div{width:50%}
-.facts>div+div{padding-left:18px;position:relative}
-.facts>div+div:before{content:"";background:var(--muted);opacity:.26;width:1px;height:36px;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.facts>div+div{padding-left:18px}
 .facts small{font-size:14px;line-height:20px;display:block}
 .facts .num{font-size:23px;margin-top:2px}
 .panel{background:var(--panel);border-radius:22px;overflow:hidden;flex-shrink:0}
@@ -559,7 +558,7 @@ function show(type){
  }
  case 'appearance':
   return sheet('主题与外观','<h3>配色</h3>'+choices(palettes,state.palette,'palette')+(state.palette===2?'':'<h3>明暗模式</h3>'+choices(modes,state.night,'night')),'','关闭')
- case 'about':return sheet('关于喵计',panel('<div class="row pad">'+logo(48)+'<div><h2>喵计</h2><small>版本 0.6.0 · 本机自动记账</small></div></div>'),'','关闭')
+ case 'about':return sheet('关于喵计',panel('<div class="row pad">'+logo(48)+'<div><h2>喵计</h2><small>版本 0.6.1 · 本机自动记账</small></div></div>'),'','关闭')
  case 'entry':return sheet('账单详情',receipt(e)+panel(field(e.source&&!e.edited?'交易时间':'记账时间',e.date+' '+e.time+':00')+field('账本',books[e.book])+field('来源',e.source||'手动')+
  (e.income?'':btn('recategorize',`<small class="space">分类</small>${icon(glyphs[e.category],16,categoryColor(e.category))}修改分类 · ${cats[e.category]}${arrow}`,'field')))+
  (e.ref?'<h3>交易凭证</h3>'+panel('<div class="pad"><small>微信交易号</small><p>'+e.ref+'</p></div>'):''),btn('remove','删除账单','link danger')+btn('edit','修改账单')+action('repeat','再记一笔'),'关闭')

@@ -98,7 +98,6 @@ internal fun StatsPage(
                     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { controls() }
                     Box(Modifier.weight(1f, fill = false).padding(top = if (narrow) 0.dp else 8.dp,
                         bottom = if (narrow) 8.dp else 16.dp)) { chart() }
-                    HorizontalDivider(thickness = .5.dp, color = scheme.outlineVariant)
                     Spacer(Modifier.height(if (narrow) 8.dp else 17.dp))
                     MonthFacts(data, hidden)
                 }

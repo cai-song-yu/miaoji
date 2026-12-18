@@ -129,7 +129,6 @@ internal fun MonthFacts(data: BookMonth, hidden: Boolean) {
     val ink = MaterialTheme.colorScheme.onSurface
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         for ((index, fact) in listOf("本月收入" to data.income, "本月结余" to data.income - data.expense).withIndex()) {
-            if (index == 1) Spacer(Modifier.width(1.dp).height(36.dp).background(label.copy(alpha = .26f)))
             Column(Modifier.weight(1f).padding(start = if (index == 0) 0.dp else 18.dp, end = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(fact.first, fontSize = 14.sp, lineHeight = 20.sp, color = label)

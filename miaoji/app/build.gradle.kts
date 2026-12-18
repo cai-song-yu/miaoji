@@ -13,18 +13,16 @@ android {
         applicationId = "com.example.miaoji"
         minSdk = 24
         targetSdk = 37
-        versionCode = 21
-        versionName = "0.6.0"
+        versionCode = 22
+        versionName = "0.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            // Partial R8 optimization in 0.6.0 broke Kotlin collection access at startup.
+            optimization { enable = false }
         }
     }
     compileOptions {
